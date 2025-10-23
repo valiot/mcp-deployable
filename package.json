@@ -1,0 +1,42 @@
+{
+  "name": "github-mcp-server",
+  "version": "0.1.0",
+  "description": "MCP server for GitHub operations, deployable to Cloudflare Workers",
+  "type": "module",
+  "main": "dist/server/index.js",
+  "scripts": {
+    "build": "tsc && npm run build:worker",
+    "build:worker": "esbuild src/worker.ts --bundle --format=esm --platform=browser --outfile=dist/worker.js --external:node:* --conditions=workerd,worker,browser",
+    "dev": "tsx src/server/index.ts",
+    "test": "vitest",
+    "test:golden": "vitest tests/golden",
+    "deploy": "wrangler deploy",
+    "client": "tsx src/client/test-client.ts"
+  },
+  "keywords": [
+    "mcp",
+    "github",
+    "cloudflare-workers",
+    "llm"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "@octokit/rest": "^21.0.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241218.0",
+    "@types/node": "^22.10.2",
+    "esbuild": "^0.24.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8",
+    "wrangler": "^3.95.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
+

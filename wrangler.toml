@@ -1,0 +1,26 @@
+# Cloudflare Workers configuration for GitHub MCP Server
+
+name = "github-mcp-server"
+main = "dist/worker.js"
+compatibility_date = "2024-01-01"
+
+# Worker type
+workers_dev = true
+
+# Environment variables (secrets should be set via CLI)
+# wrangler secret put GITHUB_TOKEN
+
+[env.production]
+name = "github-mcp-server-prod"
+
+[env.staging]
+name = "github-mcp-server-staging"
+
+# Build configuration
+[build]
+command = "npm run build:worker"
+
+# Observability
+[observability]
+enabled = true
+
